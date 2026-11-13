@@ -8,6 +8,7 @@
 
 ### Fixed
 
+- Fix the Skip Ad and Suspend buttons in the examples
 - A source whose DRM initialization failed keeping the failed DRM config and its event subscriptions until the source was destroyed
 - `Player.loadSource()` and `Player.loadPlaylist()` causing an uncaught promise rejection when the load fails before it starts, e.g. because a source cannot be initialized or is attached to another player. A warning is logged instead
 
@@ -16,6 +17,7 @@
 - Update Bitmovin's native Android SDK version to [`3.178.0+jason`](https://developer.bitmovin.com/playback/docs/release-notes-android#31780)
 - Update Bitmovin's native iOS SDK version to [`3.132.1`](https://developer.bitmovin.com/playback/docs/release-notes-ios#31321)
 - `PlaylistApi.remove()` and `PlaylistApi.removeAt()` log a warning when they have no effect, e.g. for the active source. On iOS, the reason was only logged to the Xcode console before
+- Player commands such as `play()`, `load()`, and `destroy()`, and `Source.setMetadata()` now return `Promise<void>`, allowing callers to await the native call and catch failures. Playback readiness still uses events. Fire-and-forget calls remain supported; strict Promise linting may require an explicit `await` or `void`
 
 ## [1.31.0] - 2026-11-12
 
