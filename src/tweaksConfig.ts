@@ -142,6 +142,14 @@ export interface TweaksConfig {
    */
   localDynamicDashWindowUpdateInterval?: number;
   /**
+   * The minimum duration in seconds of buffered data required for the selected track
+   * to switch to a higher quality.
+   *
+   * @defaultValue `null`
+   * @platform Android
+   */
+  minForwardBufferLevelForQualityIncrease?: number;
+  /**
    * Specifies whether a DRM session should be used for clear tracks of type video and audio. Using
    * DRM sessions for clear content avoids the recreation of decoders when transitioning between clear
    * and encrypted sections of content. Default is false.

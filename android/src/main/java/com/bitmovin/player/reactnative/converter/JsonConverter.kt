@@ -229,6 +229,7 @@ fun Map<String, Any?>.toTweaksConfig(): TweaksConfig =
         }
         withBoolean("languagePropertyNormalization") { setLanguagePropertyNormalization(it) }
         withDouble("localDynamicDashWindowUpdateInterval") { setLocalDynamicDashWindowUpdateInterval(it) }
+        withDouble("minForwardBufferLevelForQualityIncrease") { setMinForwardBufferLevelForQualityIncrease(it) }
         withBoolean("useDrmSessionForClearPeriods") { setUseDrmSessionForClearPeriods(it) }
         withBoolean("useDrmSessionForClearSources") { setUseDrmSessionForClearSources(it) }
         withBoolean("useFiletypeExtractorFallbackForHls") { setUseFiletypeExtractorFallbackForHls(it) }
