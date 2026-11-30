@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- Android: `TweaksConfig.minForwardBufferLevelForQualityIncrease` to configure the minimum buffer duration in seconds required to switch to a higher quality
+
 ### Fixed
 
 - A source whose DRM initialization failed keeping the failed DRM config and its event subscriptions until the source was destroyed
