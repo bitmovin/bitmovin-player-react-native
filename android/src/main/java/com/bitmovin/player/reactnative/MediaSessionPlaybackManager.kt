@@ -12,32 +12,40 @@ import expo.modules.kotlin.AppContext
 class MediaSessionPlaybackManager(val appContext: AppContext) {
     private var serviceBinder: MediaSessionPlaybackService.ServiceBinder? = null
     private var playerId: NativeId? = null
+    private var connection: MediaSessionPlaybackServiceConnection? = null
     val player: Player?
         get() = serviceBinder?.player
 
     inner class MediaSessionPlaybackServiceConnection : ServiceConnection {
         override fun onServiceConnected(className: ComponentName, service: IBinder) {
+            if (connection !== this) {
+                return
+            }
             val binder = service as MediaSessionPlaybackService.ServiceBinder
             serviceBinder = binder
-            binder.player = getPlayer()
+            binder.player = getPlayerOrNull()
         }
 
         override fun onServiceDisconnected(name: ComponentName) {
-            playerId?.let {
-                destroy(it)
+            if (connection !== this) {
+                return
             }
+            serviceBinder = null
         }
     }
 
     fun setupMediaSessionPlayback(playerId: NativeId) {
-        this.playerId = playerId
-
         val context = appContext.reactContext
             ?: throw IllegalStateException("React context is not available")
+        val previousConnection = connection
+        this.playerId = playerId
+
         val intent = Intent(context, MediaSessionPlaybackService::class.java)
         intent.action = Intent.ACTION_MEDIA_BUTTON
-        val connection: ServiceConnection = MediaSessionPlaybackServiceConnection()
+        val connection = MediaSessionPlaybackServiceConnection()
+        this.connection = connection
         context.bindService(intent, connection, Context.BIND_AUTO_CREATE)
+        previousConnection?.let { context.unbindService(it) }
     }
 
     fun destroy(nativeId: NativeId) {
@@ -46,10 +54,12 @@ class MediaSessionPlaybackManager(val appContext: AppContext) {
         }
         serviceBinder?.player = null
         serviceBinder = null
+        playerId = null
+        connection?.let { appContext.reactContext?.unbindService(it) }
+        connection = null
     }
 
-    private fun getPlayer(
-        nativeId: NativeId? = playerId,
-    ): Player = playerId?.let { appContext.registry.getModule<PlayerModule>()?.getPlayerOrNull(it) }
-        ?: throw IllegalArgumentException("Invalid PlayerId $nativeId")
+    private fun getPlayerOrNull(): Player? = playerId?.let {
+        appContext.registry.getModule<PlayerModule>()?.getPlayerOrNull(it)
+    }
 }

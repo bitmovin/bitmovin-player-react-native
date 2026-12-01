@@ -4,11 +4,15 @@ import {
   callPlayerAndExpectEvent,
   callPlayerAndExpectEvents,
   CatchAllEvent,
+  createPlayer,
   DedicatedPropEvent,
   EventBag,
   EventType,
   PlainEvent,
+  playWhenReady,
   startPlayerTest,
+  waitUntil,
+  withPlayer,
 } from '../playertesting';
 import { Sources } from './helper/Sources';
 import { expect } from './helper/Expect';
@@ -130,6 +134,35 @@ export default (spec: TestScope) => {
           await callPlayerAndExpectEvent((player) => {
             player.unload();
           }, CatchAllEvent(EventType.PlayerInactive));
+        });
+      }
+    );
+  });
+
+  spec.describe('destroying a player with media controls', () => {
+    spec.it(
+      'keeps the app running when the player is destroyed right after it is initialized',
+      async () => {
+        for (let i = 0; i < 5; i++) {
+          const player = createPlayer({
+            mediaControlConfig: { isEnabled: true },
+          });
+          await player.initialize();
+          player.destroy();
+        }
+
+        await withPlayer(async (player) => {
+          let isPlaying = false;
+          player.on('playing', () => {
+            isPlaying = true;
+          });
+          await playWhenReady(player, () =>
+            player.load(Sources.artOfMotionHls)
+          );
+          expect(
+            await waitUntil(() => isPlaying),
+            'Playing after destroying the other players'
+          ).toBeTruthy();
         });
       }
     );
