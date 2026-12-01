@@ -152,6 +152,7 @@ export default (spec: TestScope) => {
         }
 
         await withPlayer(async (player) => {
+          await player.initialize();
           let isPlaying = false;
           player.on('playing', () => {
             isPlaying = true;
