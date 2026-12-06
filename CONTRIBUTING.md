@@ -136,7 +136,7 @@ yarn format:android # ktlint formatting
 
 ### Kotlin
 
-For Kotlin code [ktlint](https://pinterest.github.io/ktlint/) is used with [ktlint gradle plugin](https://github.com/jlleitschuh/ktlint-gradle).
+For Kotlin code [ktlint](https://ktlint.github.io/ktlint/) is used with [ktlint gradle plugin](https://github.com/jlleitschuh/ktlint-gradle).
 
 Run the following to verify code format:
 
