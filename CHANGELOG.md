@@ -14,7 +14,7 @@
 ### Changed
 
 - Update Bitmovin's native Android SDK version to [`3.178.0+jason`](https://developer.bitmovin.com/playback/docs/release-notes-android#31780)
-- Update Bitmovin's native iOS SDK version to [`3.132.0`](https://developer.bitmovin.com/playback/docs/release-notes-ios#31320)
+- Update Bitmovin's native iOS SDK version to [`3.132.1`](https://developer.bitmovin.com/playback/docs/release-notes-ios#31321)
 - `PlaylistApi.remove()` and `PlaylistApi.removeAt()` log a warning when they have no effect, e.g. for the active source. On iOS, the reason was only logged to the Xcode console before
 
 ## [1.31.0] - 2026-11-12
