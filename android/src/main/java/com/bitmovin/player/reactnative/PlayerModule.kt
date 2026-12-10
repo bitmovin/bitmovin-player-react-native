@@ -116,10 +116,9 @@ class PlayerModule : Module() {
         }.runOnQueue(Queues.MAIN)
 
         AsyncFunction("destroy") { nativeId: NativeId ->
+            mediaSessionPlaybackManager.destroy(nativeId)
             val player = PlayerRegistry.getPlayer(nativeId)
             if (player != null) {
-                // Note: MediaSession cleanup would need to be handled here
-                // For now, just destroy the player and remove from registry
                 player.destroy()
                 PlayerRegistry.unregister(nativeId)
             }
