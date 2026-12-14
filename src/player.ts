@@ -16,7 +16,6 @@ import { BufferApi } from './bufferApi';
 import { MediaControlsApi } from './mediaControlsApi';
 import type { VideoQuality } from './media';
 import { PlaylistApi } from './playlist';
-import { validatePlaylistConfig } from './playlist/validatePlaylistConfig';
 import type { PlaylistConfig } from './playlist';
 
 /**
@@ -161,7 +160,6 @@ export class Player {
    */
   loadPlaylist = (config: PlaylistConfig): Promise<void> =>
     this.loadWithWarning(async () => {
-      validatePlaylistConfig(config);
       await this.native.loadPlaylist(
         config.sources.map((source) => source.native),
         config.options

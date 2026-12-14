@@ -76,6 +76,41 @@ public class PlayerModule: Module {
             }.runOnQueue(.main)
         }
 
+        Class(SharedPlaylistApi.self) {
+            Constructor { (owner: SharedPlayer) in SharedPlaylistApi(owner: owner) }
+            AsyncFunction("getSources") { (owner: SharedPlaylistApi, known: [SharedSource]) -> [SharedSource] in
+                try owner.player.playlist.sources.map { source in
+                    known.first { $0.source === source } ?? SharedSource(source: source)
+                }
+            }.runOnQueue(.main)
+            AsyncFunction("add") { (owner: SharedPlaylistApi, source: SharedSource, index: Int?) in
+                try ensurePlaylistSourceType(source.source)
+                guard !source.source.isAttachedToPlayer else {
+                    throw Exception(
+                        name: "SourceAlreadyAttached", description: "Source is already attached to a player"
+                    )
+                }
+                if let index {
+                    (try owner.player).playlist.add(source: source.source, at: index)
+                } else {
+                    (try owner.player).playlist.add(source: source.source)
+                }
+            }.runOnQueue(.main)
+            AsyncFunction("remove") { (owner: SharedPlaylistApi, source: SharedSource) -> Bool in
+                let playlist = try owner.player.playlist
+                let nativeSource = source.source
+                guard let index = playlist.sources.firstIndex(where: { $0 === nativeSource }) else { return false }
+                playlist.remove(sourceAt: index)
+                return !playlist.sources.contains { $0 === nativeSource }
+            }.runOnQueue(.main)
+            AsyncFunction("removeAt") { (owner: SharedPlaylistApi, index: Int) -> Bool in
+                try removePlaylistSource(at: index, player: owner.player)
+            }.runOnQueue(.main)
+            AsyncFunction("seek") { (owner: SharedPlaylistApi, source: SharedSource, time: Double) in
+                (try owner.player).playlist.seek(source: source.source, time: time)
+            }.runOnQueue(.main)
+        }
+
         AsyncFunction("play") { (owner: SharedPlayer) in
                     (try owner.player).play()
         }.runOnQueue(.main)
@@ -296,4 +331,12 @@ private func ensurePlaylistSourceType(_ source: Source) throws {
             description: "iOS playlists support only HLS, progressive and movpkg sources"
         )
     }
+}
+
+private func removePlaylistSource(at index: Int, player: Player) -> Bool {
+    let playlist = player.playlist
+    guard playlist.sources.indices.contains(index) else { return false }
+    let source = playlist.sources[index]
+    playlist.remove(sourceAt: index)
+    return !playlist.sources.contains { $0 === source }
 }
