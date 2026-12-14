@@ -13,6 +13,7 @@
 
 ### Changed
 
+- Android: Use Expo 57's Gradle plugin. For apps without root-project SDK overrides, the library's default compile SDK increases from API 34 to 36 and its default target SDK increases from API 35 to 36
 - Update Bitmovin's native Android SDK version to [`3.178.0+jason`](https://developer.bitmovin.com/playback/docs/release-notes-android#31780)
 - Update Bitmovin's native iOS SDK version to [`3.132.1`](https://developer.bitmovin.com/playback/docs/release-notes-ios#31321)
 - `PlaylistApi.remove()` and `PlaylistApi.removeAt()` log a warning when they have no effect, e.g. for the active source. On iOS, the reason was only logged to the Xcode console before
