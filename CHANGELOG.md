@@ -10,12 +10,17 @@
 
 - Fix the Skip Ad and Suspend buttons in the examples
 - A source whose DRM initialization failed keeping the failed DRM config and its event subscriptions until the source was destroyed
+- Publish replacement PlayerView refs only after the current native attachment succeeds.
+- Android: Rebind subtitles and picture-in-picture controls when replacing the Player of a mounted PlayerView.
+- Android: Apply initial fullscreen requests to custom handlers even when they already report the requested state
+- Keep PlayerView unmounted when Player creation fails without producing additional unhandled Promise rejections
 - `Player.loadSource()` and `Player.loadPlaylist()` causing an uncaught promise rejection when the load fails before it starts, e.g. because a source cannot be initialized or is attached to another player. A warning is logged instead
 
 ### Changed
 
 - Update Bitmovin's native Android SDK version to [`3.178.0+jason`](https://developer.bitmovin.com/playback/docs/release-notes-android#31780)
 - Update Bitmovin's native iOS SDK version to [`3.132.1`](https://developer.bitmovin.com/playback/docs/release-notes-ios#31321)
+- Attach PlayerView bindings after its native host is registered, avoiding early view-reference lookup failures
 - `PlaylistApi.remove()` and `PlaylistApi.removeAt()` log a warning when they have no effect, e.g. for the active source. On iOS, the reason was only logged to the Xcode console before
 - Player commands such as `play()`, `load()`, and `destroy()`, and `Source.setMetadata()` now return `Promise<void>`, allowing callers to await the native call and catch failures. Playback readiness still uses events. Fire-and-forget calls remain supported; strict Promise linting may require an explicit `await` or `void`
 

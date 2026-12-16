@@ -11,6 +11,11 @@ const testRegistrations = [
     androidAndIos,
     () => require('./advertisingTest').default
   ),
+  testSuite(
+    'view-boundary',
+    androidAndIos,
+    () => require('./viewBoundaryTest').default
+  ),
   testSuite('caption', androidAndIos, () => require('./captionTest').default),
   testSuite(
     'cue-metadata',
